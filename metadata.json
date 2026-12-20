@@ -1,0 +1,6 @@
+{
+  "name": "Rádio Horizonte",
+  "description": "Portal de rádio em direto com painel de administração completo, gestão de páginas e menus por Drag & Drop, blocos da página inicial, meteorologia, notícias RSS e criador de aplicação PWA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

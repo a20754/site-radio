@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-rps-navy: #0C1421;
+  --color-rps-slate: #162135;
+  --color-rps-crimson: #C81E1E;
+  --color-rps-crimson-dark: #9B1C1C;
+  --color-rps-canvas: #F3F6FA;
+  --color-rps-messenger: #585CE5;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-rps-canvas);
+    color: #0F172A;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-rps-canvas);
+    color: #0F172A;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes rps-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.rps-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: rps-marquee 180s linear infinite;
+}
+
+.rps-ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* Crimson range slider matching the top player bar */
+input[type="range"].rps-volume {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].rps-volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: #DC2626;
+  cursor: pointer;
+  border: 2px solid #EF4444;
+  box-shadow: 0 0 10px rgba(220, 38, 38, 0.7);
+}
+
+input[type="range"].rps-volume::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: #DC2626;
+  cursor: pointer;
+  border: 2px solid #EF4444;
+  box-shadow: 0 0 10px rgba(220, 38, 38, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rps-ticker-track {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

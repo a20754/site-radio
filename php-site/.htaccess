@@ -1,0 +1,28 @@
+# Rádio Portugal Sarthe — Proteção da Base de Dados SQLite e Ficheiros Sensíveis
+Options -Indexes
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Bloqueia acesso direto à pasta storage/ e a ficheiros de base de dados / configuração
+  RewriteRule ^storage/ - [F,L]
+  RewriteRule ^includes/ - [F,L]
+  RewriteRule \.(sqlite|sqlite3|db|db-wal|db-shm|sql|ini|log|env|bak)$ - [F,L,NC]
+</IfModule>
+
+<FilesMatch "\.(sqlite|sqlite3|db|db-wal|db-shm|sql|ini|log|env|bak|htpasswd)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
